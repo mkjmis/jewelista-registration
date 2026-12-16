@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jewelista Visitor Registration</title><link rel="stylesheet" href="style.css"><script defer src="config.js"></script><script defer src="common.js"></script></head><body>
+<main class="wrap"><header class="brand"><strong>JEWELISTA</strong><small>WHOLESALE JEWELLERY EXHIBITION</small></header><section class="body"><h1>Visitor Registration</h1><p>Welcome. Please share your contact details.</p>
+<div class="ref" id="event">Scan your exhibition QR code</div>
+<form id="visitor" method="post" autocomplete="on"><input type="hidden" name="action" value="register"><input type="hidden" name="exhibition" id="exhibition">
+<div class="field"><label for="name">Full Name <span class="req">*</span></label><input id="name" name="name" placeholder="Enter your full name" maxlength="120" required autocomplete="name"></div>
+<div class="field"><label for="mobile">Mobile Number <span class="req">*</span></label><div class="mobile"><span class="prefix">+91</span><input id="mobile" name="mobile" type="tel" inputmode="numeric" pattern="[0-9]{10}" required maxlength="10" placeholder="10-digit mobile number" autocomplete="tel-national"></div></div>
+<div class="rule">BUSINESS DETAILS — OPTIONAL</div>
+<div class="field"><label for="company">Company / Store Name</label><input id="company" name="company" maxlength="150" autocomplete="organization" placeholder="Enter jewellery business name"></div>
+<div class="field"><label for="address">Address</label><textarea id="address" name="address" rows="2" maxlength="400" placeholder="Business address" autocomplete="street-address"></textarea></div>
+<div class="split"><div class="field"><label for="city">City</label><input id="city" name="city" maxlength="100" placeholder="City"></div><div class="field"><label for="state">State</label><input id="state" name="state" maxlength="100" placeholder="State"></div></div>
+<div class="field"><label for="pin">PIN Code</label><input id="pin" name="pin" maxlength="6" inputmode="numeric" pattern="[0-9]{6}" placeholder="6-digit PIN code" autocomplete="postal-code"></div>
+<p class="fine">Your details will be used by MK Jewels to manage your exhibition registration and related follow-up.</p>
+<button type="submit" disabled>Register Now</button><p class="fine">* Mandatory fields</p><p class="notice" id="status" role="status"></p>
+</form></section><footer>BY MK JEWELS</footer></main>
+<script>document.addEventListener('DOMContentLoaded',()=>{const ref=eventRef();const form=document.getElementById('visitor');if(!refPattern.test(ref)){document.getElementById('status').textContent='Please scan the QR code provided at the exhibition.';return;}document.getElementById('event').textContent=ref;document.getElementById('exhibition').value=ref;connectForm(form);});</script></body></html>
